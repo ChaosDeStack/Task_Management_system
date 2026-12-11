@@ -1,10 +1,14 @@
-# Import functions from task_manager.task_utils package
-from task_manager.task_utils import add_task, mark_task_as_complete, view_pending_tasks, calculate_progress
+from task_manager.task_utils import (
+    add_task,
+    mark_task_as_complete,
+    view_pending_tasks,
+    calculate_progress,
+)
 
-# Define the main function
+
 def main():
     while True:
-        print("Task Management System")
+        print("\nTask Management System")
         print("1. Add Task")
         print("2. Mark Task as Complete")
         print("3. View Pending Tasks")
@@ -13,35 +17,28 @@ def main():
         choice = input("Enter your choice (1-5): ")
 
         if choice == "1":
-            title = input("Title:")
-            description = input("Description:")
+            title = input("Title: ")
+            description = input("Description: ")
             due_date = input("Due date (YYYY-MM-DD): ")
-            try:
-                add_task(title, description, due_date)
-            except ValueError as e:
-                print(e)
-
+            add_task(title, description, due_date)
         elif choice == "2":
-            number = input("Task number: ")
-            if number.isdigit():
-                mark_task_as_complete(int(number) - 1)
-            else:
-                print("Please enter a number.") 
-
+            view_pending_tasks()
+            try:
+                number = int(input("Task number to complete: "))
+                mark_task_as_complete(number - 1)
+            except ValueError:
+                print("Error: Please type a number.")
         elif choice == "3":
             view_pending_tasks()
         elif choice == "4":
-            print(f"Progress: {calculate_progress():.1f}%")
+            progress = calculate_progress()
+            print(f"Progress: {progress:.1f}% complete")
         elif choice == "5":
             print("Exiting the program...")
             break
         else:
             print("Invalid choice. Please try again.")
-        
+
+
 if __name__ == "__main__":
     main()
-
-
-
-
-main.py
