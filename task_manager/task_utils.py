@@ -7,14 +7,13 @@ from task_manager.validation import (
 # The shelf where all our tasks live
 tasks = []
 
-
 def add_task(title, description, due_date):
-    # Ask the validators first. If any says no, stop.
-    if not validate_task_title(title):
-        return
-    if not validate_task_description(description):
-        return
-    if not validate_due_date(due_date):
+    try:
+        validate_task_title(title)
+        validate_task_description(description)
+        validate_due_date(due_date)
+    except ValueError as error:
+        print(f"Error: {error}")
         return
 
     task = {
